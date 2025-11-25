@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 97af5ef1eb5e3af47895fc2b0c3297df
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - BalaPrefab: {fileID: 7610561002272333506, guid: f4eed464c9e596e40aa36895834ba6b4, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

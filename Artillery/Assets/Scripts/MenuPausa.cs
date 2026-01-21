@@ -21,14 +21,13 @@ public class MenuPausa : MonoBehaviour
         menuPausa.SetActive(false);
     }
 
-    public void RegresarAPantallaPrincipal()
-    {
-        SceneManager.LoadScene(0);
-    }
+    
+
+}
 
     //public void MostrarMenuOpciones()
     //{
     //    menuPausa.SetActive(false);
     //    menuOpciones.SetActive(true);
     //}
-}
+

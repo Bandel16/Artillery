@@ -74,17 +74,20 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
 
     private void Disparar(InputAction.CallbackContext context)
     {
-        GameObject temp = Instantiate(BalaPrefab, PuntaCanon.transform.position, transform.rotation);
-        Rigidbody tempBR = temp.GetComponent<Rigidbody>();
-        SeguirCamara.objetivo = temp;
-        Vector3 direccionDisparo = transform.rotation.eulerAngles;
-        direccionDisparo.y = 90 - direccionDisparo.x;
-        Vector3 direccionParticulas = new Vector3(-90 + direccionDisparo.x, 90, 0);
-        GameObject Particulas = Instantiate(ParticulasDisparo, PuntaCanon.transform.position, Quaternion.Euler(direccionParticulas), transform);
-        tempBR.velocity = direccionDisparo.normalized * AdministradorJuego.VelocidadBala;
-        //SourceDisparo.PlayOneShot(clipDisparo);
-        AdministradorJuego.DisparosPorJuego--;
-        SourceDisparo.Play();
-        Bloqueado = true;
+        if (AdministradorJuego.juegoAcabado == false)
+        {
+            GameObject temp = Instantiate(BalaPrefab, PuntaCanon.transform.position, transform.rotation);
+            Rigidbody tempBR = temp.GetComponent<Rigidbody>();
+            SeguirCamara.objetivo = temp;
+            Vector3 direccionDisparo = transform.rotation.eulerAngles;
+            direccionDisparo.y = 90 - direccionDisparo.x;
+            Vector3 direccionParticulas = new Vector3(-90 + direccionDisparo.x, 90, 0);
+            GameObject Particulas = Instantiate(ParticulasDisparo, PuntaCanon.transform.position, Quaternion.Euler(direccionParticulas), transform);
+            tempBR.velocity = direccionDisparo.normalized * AdministradorJuego.VelocidadBala;
+            //SourceDisparo.PlayOneShot(clipDisparo);
+            AdministradorJuego.DisparosPorJuego--;
+            SourceDisparo.Play();
+            Bloqueado = true;
+        }
     }
 }

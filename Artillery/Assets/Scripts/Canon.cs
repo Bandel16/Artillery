@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
 
 public class Canon : AdministradorJuego //Este script lo volvi hija de la clase AdministradorJuego no se si, sea la mejor forma de obtener la variable de DisparosporJuego pero ahi aviseme porfavor
 {
@@ -20,6 +22,8 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
     private InputAction apuntar;
     private InputAction modificarFuerza;
     private InputAction disparar;
+   [SerializeField] private Slider ModificacionFuerza;
+
 
     private void Awake()
     {
@@ -38,8 +42,13 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
             disparar.Enable();
             disparar.performed += Disparar;
 
+       
         
-        
+    }
+
+    private void OnDisable()
+    {
+        disparar.performed -= Disparar;
     }
     private void Start()
     {
@@ -59,6 +68,16 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
 
         if (rotacion > 90) rotacion = 90;
         if (rotacion < 0) rotacion = 0;
+        float inputFuerza = modificarFuerza.ReadValue<float>();
+
+        ModificacionFuerza.value += inputFuerza * Time.deltaTime;
+
+        ModificacionFuerza.value = Mathf.Clamp(
+            ModificacionFuerza.value,
+            ModificacionFuerza.minValue,
+            ModificacionFuerza.maxValue
+        );
+
 
 
         //if (DisparosPorJuego > 0) //Este if va a ejecutar todas estas instrucciones solo si los disparos por juego son igual a 0
@@ -83,11 +102,14 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
             direccionDisparo.y = 90 - direccionDisparo.x;
             Vector3 direccionParticulas = new Vector3(-90 + direccionDisparo.x, 90, 0);
             GameObject Particulas = Instantiate(ParticulasDisparo, PuntaCanon.transform.position, Quaternion.Euler(direccionParticulas), transform);
-            tempBR.velocity = direccionDisparo.normalized * AdministradorJuego.VelocidadBala;
+            //tempBR.velocity = direccionDisparo.normalized * AdministradorJuego.VelocidadBala;
+            float fuerzaFinal = AdministradorJuego.VelocidadBala * ModificacionFuerza.value;
+            tempBR.velocity = direccionDisparo.normalized * fuerzaFinal;
             //SourceDisparo.PlayOneShot(clipDisparo);
             AdministradorJuego.DisparosPorJuego--;
             SourceDisparo.Play();
             Bloqueado = true;
+
         }
     }
 }

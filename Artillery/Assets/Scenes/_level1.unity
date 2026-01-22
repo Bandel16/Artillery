@@ -2556,6 +2556,10 @@ PrefabInstance:
       propertyPath: ParticulasDisparo
       value: 
       objectReference: {fileID: 4202658925273999459, guid: b99d66f850256054bb409e04b42b525c, type: 3}
+    - target: {fileID: 3107249263858083214, guid: a9ee11a848ab1444ca4081411fecb78a, type: 3}
+      propertyPath: ModificacionFuerza
+      value: 
+      objectReference: {fileID: 924970954468020113, guid: 24fac4a9dd913ae4b96aa927fb6cd90d, type: 3}
     - target: {fileID: 6951082993516906857, guid: a9ee11a848ab1444ca4081411fecb78a, type: 3}
       propertyPath: m_Name
       value: Canon
@@ -7297,6 +7301,10 @@ PrefabInstance:
     - target: {fileID: 3410127102362466801, guid: 4e15982ff86bc6045834dc111ca13ffe, type: 3}
       propertyPath: m_Name
       value: Objetivo
+      objectReference: {fileID: 0}
+    - target: {fileID: 3410127102362466801, guid: 4e15982ff86bc6045834dc111ca13ffe, type: 3}
+      propertyPath: m_TagString
+      value: Enemigo
       objectReference: {fileID: 0}
     - target: {fileID: 8325315987336423736, guid: 4e15982ff86bc6045834dc111ca13ffe, type: 3}
       propertyPath: GameWon.m_PersistentCalls.m_Calls.Array.data[0].m_Target

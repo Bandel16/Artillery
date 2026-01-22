@@ -18,6 +18,11 @@ public class AdministradorJuego : MonoBehaviour
     public GameObject MenuPerdiste;
     public TextMeshProUGUI NumeroDeDisparos;
     public GameObject MenuGanaste;
+
+    //[SerializeField] private ValorFuerza datosFuerza;
+
+   
+
     private void Awake()
     {
         juegoAcabado = false;
@@ -30,6 +35,7 @@ public class AdministradorJuego : MonoBehaviour
         {
             Debug.LogError("Ya existe una instancia de esta clase");
         }
+        //datosFuerza.Resetear();
     }
 
     private void Start()
@@ -110,4 +116,6 @@ public class AdministradorJuego : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
     }
+
+   
 }

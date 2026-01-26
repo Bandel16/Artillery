@@ -22,7 +22,7 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
     private InputAction apuntar;
     private InputAction modificarFuerza;
     private InputAction disparar;
-   [SerializeField] private Slider ModificacionFuerza;
+   [SerializeField] private Slider SliderFuerza;
 
 
     private void Awake()
@@ -70,12 +70,12 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
         if (rotacion < 0) rotacion = 0;
         float inputFuerza = modificarFuerza.ReadValue<float>();
 
-        ModificacionFuerza.value += inputFuerza * Time.deltaTime;
+        SliderFuerza.value += inputFuerza * Time.deltaTime;
 
-        ModificacionFuerza.value = Mathf.Clamp(
-            ModificacionFuerza.value,
-            ModificacionFuerza.minValue,
-            ModificacionFuerza.maxValue
+        SliderFuerza.value = Mathf.Clamp(
+            SliderFuerza.value,
+            SliderFuerza.minValue,
+            SliderFuerza.maxValue
         );
 
 
@@ -93,7 +93,7 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
 
     private void Disparar(InputAction.CallbackContext context)
     {
-        if (AdministradorJuego.juegoAcabado == false)
+        if (AdministradorJuego.juegoAcabado == false && Bloqueado==false)
         {
             GameObject temp = Instantiate(BalaPrefab, PuntaCanon.transform.position, transform.rotation);
             Rigidbody tempBR = temp.GetComponent<Rigidbody>();
@@ -103,7 +103,7 @@ public class Canon : AdministradorJuego //Este script lo volvi hija de la clase 
             Vector3 direccionParticulas = new Vector3(-90 + direccionDisparo.x, 90, 0);
             GameObject Particulas = Instantiate(ParticulasDisparo, PuntaCanon.transform.position, Quaternion.Euler(direccionParticulas), transform);
             //tempBR.velocity = direccionDisparo.normalized * AdministradorJuego.VelocidadBala;
-            float fuerzaFinal = AdministradorJuego.VelocidadBala * ModificacionFuerza.value;
+            float fuerzaFinal = AdministradorJuego.VelocidadBala * SliderFuerza.value;
             tempBR.velocity = direccionDisparo.normalized * fuerzaFinal;
             //SourceDisparo.PlayOneShot(clipDisparo);
             AdministradorJuego.DisparosPorJuego--;

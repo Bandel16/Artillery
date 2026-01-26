@@ -73,6 +73,7 @@ public class AdministradorJuego : MonoBehaviour
 
     public void Reintentar()
     {
+        Canon.Bloqueado = false;
         CanvasPerder.SetActive(false);
         BotonPausa.SetActive(true);
         juegoAcabado = false;
@@ -84,11 +85,13 @@ public class AdministradorJuego : MonoBehaviour
 
     public void RegresarAPantallaPrincipal()
     {
+        Canon.Bloqueado = false;
         BotonPausa.SetActive(true);
         juegoAcabado = false;
         DisparosPorJuego = 5;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene(0);
+        
 
     }
 
@@ -99,21 +102,25 @@ public class AdministradorJuego : MonoBehaviour
 
     public void SiguienteNivel()
     {
+        Canon.Bloqueado = false;
         BotonPausa.SetActive(true);
         juegoAcabado = false;
         DisparosPorJuego = 10;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene(2);
+        
     }
 
     public void ReintentarNivel2()
     {
+        Canon.Bloqueado = false;
         CanvasPerder.SetActive(false);
         BotonPausa.SetActive(true);
         juegoAcabado = false;
         DisparosPorJuego = 10;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        
 
     }
 

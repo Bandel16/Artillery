@@ -548,7 +548,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f95ad596507c054e9e42b40aaeedebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  datosFuerza: {fileID: 11400000, guid: cfdb703d6f9e2884fae04dd2bb62f996, type: 2}
   MenuInicial: {fileID: 2136264551}
 --- !u!1 &618635607
 GameObject:
@@ -1416,18 +1415,18 @@ PrefabInstance:
     - target: {fileID: 924970954468020113, guid: 24fac4a9dd913ae4b96aa927fb6cd90d, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 11400000, guid: cfdb703d6f9e2884fae04dd2bb62f996, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 924970954468020113, guid: 24fac4a9dd913ae4b96aa927fb6cd90d, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 924970954468020113, guid: 24fac4a9dd913ae4b96aa927fb6cd90d, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: CambiarFuerza
+      value: CambiarValor
       objectReference: {fileID: 0}
     - target: {fileID: 924970954468020113, guid: 24fac4a9dd913ae4b96aa927fb6cd90d, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ValorFuerza, Assembly-CSharp
+      value: ModificacionFuerza, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 924970954468020113, guid: 24fac4a9dd913ae4b96aa927fb6cd90d, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName

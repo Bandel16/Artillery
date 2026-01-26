@@ -16,8 +16,9 @@ public class ModificacionFuerza : MonoBehaviour
         // Cada vez que el slider cambie, se guarda el valor
         sliderModificacionFuerza.onValueChanged.AddListener(CambiarValor);
     }
+   
 
-    private void CambiarValor(float valor)
+    public void CambiarValor(float valor)
     {
         datosFuerza.CambiarFuerza(valor);
     }
